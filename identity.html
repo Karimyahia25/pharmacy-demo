@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>هوية الموقع | لوحة التحكم</title>
+<style>
+:root{--ink:#0f1b2d;--mut:#5b6b7b;--line:#e1e8ee;--bg:#f3f7f9;--card:#fff;--tur:#0e8f8f;--tur-d:#0a6e6e;--navy:#12304a;--red:#d42f25;--yel:#ffd23f;--ok:#1f8a4c;--r:14px}
+@media (prefers-color-scheme:dark){:root{--ink:#e8eef3;--mut:#9fb0be;--line:#27384a;--bg:#0d1722;--card:#13212f;--tur:#2bb5b5;--tur-d:#1a9a9a;--navy:#9fd3e6;--ok:#46c77a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,Segoe UI,Tahoma,sans-serif;font-size:16px;line-height:1.55}
+button,input,textarea,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;color:var(--navy);flex:1;min-width:140px}
+.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer;background:var(--tur);color:#fff}
+.btn:hover{background:var(--tur-d)}.btn.ghost{background:transparent;color:var(--tur);border:1.5px solid var(--tur)}.btn[disabled]{opacity:.45;cursor:not-allowed}.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 10px;color:var(--navy)}.h{color:var(--mut);font-size:14px;margin:0 0 10px}
+.f{margin-bottom:12px}.f label.l{display:block;font-weight:700;margin-bottom:4px}.f .req{color:var(--red)}
+input[type=text],input[type=number],input[type=password],input[type=url]{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+input:focus{outline:2px solid var(--tur);border-color:var(--tur)}
+input.bad{border-color:var(--red);background:rgba(212,47,37,.07)}
+.msg{font-size:13px;color:var(--red);margin-top:3px;min-height:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.checks{display:flex;flex-wrap:wrap;gap:8px}.checks label{display:flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;min-height:40px}
+.checks input{width:18px;height:18px}
+.sw{display:flex;align-items:center;gap:10px}
+.tog{width:52px;height:30px;border-radius:99px;background:#b8c4cd;border:0;position:relative;cursor:pointer;flex:none}
+.tog::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
+.tog.on{background:var(--ok)}.tog.on::after{inset-inline-start:25px}
+.color{display:flex;gap:8px}.color input[type=color]{width:56px;height:44px;padding:2px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.sw-prev{display:flex;gap:4px;margin-top:6px}.sw-prev i{width:34px;height:20px;border-radius:5px;display:block}
+.err{background:rgba(212,47,37,.1);border:1px solid rgba(212,47,37,.4);padding:10px 12px;border-radius:10px;margin:10px 0;white-space:pre-wrap}
+.good{background:rgba(31,138,76,.12);border:1px solid rgba(31,138,76,.4);color:var(--ok);padding:10px 12px;border-radius:10px;font-weight:700;margin:10px 0}
+.steps div{padding:3px 0}
+.toast{position:fixed;inset-inline:16px;bottom:16px;max-width:420px;margin-inline:auto;background:var(--navy);color:var(--bg);padding:12px 16px;border-radius:12px;z-index:10;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="login" class="card" style="max-width:480px;margin:10vh auto" hidden>
+  <h2>هوية الموقع</h2>
+  <p class="h">للدخول: «مفتاح GitHub» بتاع ريبو الموقع (Fine-grained token، صلاحية Contents: Read and write على الريبو ده بس). بيتحفظ على الجهاز ده بس.</p>
+  <div class="f"><label class="l" for="repo">ريبو الموقع (صاحب/اسم)</label><input id="repo" type="text" dir="ltr" placeholder="owner/pharmacy-site"></div>
+  <div class="f"><label class="l" for="tok">مفتاح GitHub</label><input id="tok" type="password" dir="ltr" autocomplete="off"></div>
+  <div id="lerr" class="err" hidden></div>
+  <button class="btn" id="lgo">دخول</button>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <h1>🏷️ هوية الموقع</h1>
+    <button class="btn ghost sm" id="prev">👁 معاينة</button>
+    <button class="btn" id="pub">نشر على الموقع</button>
+    <button class="btn ghost sm" id="logout">خروج</button>
+  </header>
+  <main>
+    <div id="form"></div>
+    <div id="errs" class="err" hidden></div>
+    <div id="steps" class="card" hidden><h2>النشر</h2><div class="steps" id="stepsList"></div></div>
+  </main>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="identity-lib.js"></script>
+<script>
+/* هوية الموقع (7/12): فورم ← identity.json ← (identity-lib.js) ← صفحات الموقع الأربعة ← commit واحد على ريبو الصيدلية.
+   مفيش سيرفر وسيط: المتصفح بيكلّم GitHub مباشرة بمفتاح الصيدلية. الإعداد في site-publish.json جنب الصفحة. */
+const L = window.IdentityLib;
+const $ = (s, r = document) => r.querySelector(s);
+const el = (t, p = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(p)) { if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v); } for (const c of kids.flat()) e.append(c instanceof Node ? c : document.createTextNode(String(c))); return e; };
+const lsGet = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+const lsSet = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
+let toastT; const toast = m => { const t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3500); };
+
+let CFG = { repo: "", branch: "main", tpl_dir: "_build", api: "https://api.github.com" };
+let ID = {};            // الهوية الحالية (اللي بتتعدّل)
+let SAVED = "";         // JSON آخر نسخة محفوظة
+
+/* ---------- GitHub ---------- */
+async function gh(path, opt = {}) {
+  const r = await fetch(CFG.api + path, { ...opt, headers: { Authorization: "Bearer " + lsGet("idn_tok"), Accept: opt.raw ? "application/vnd.github.raw+json" : "application/vnd.github+json", ...(opt.body ? { "content-type": "application/json" } : {}) } });
+  if (r.status === 401 || r.status === 403) throw Object.assign(new Error("المفتاح مش مقبول أو مالوش صلاحية على الريبو"), { auth: true });
+  if (!r.ok) throw new Error(`GitHub ${r.status}: ${(await r.text()).slice(0, 160)}`);
+  return opt.raw ? r.text() : r.json();
+}
+const b64 = s => { const u = new TextEncoder().encode(s); let bin = ""; for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(bin); };
+
+async function loadCfg() {
+  try { const j = await (await fetch("site-publish.json", { cache: "no-store" })).json(); CFG = { ...CFG, ...j }; } catch (e) {}
+  if (lsGet("idn_repo")) CFG.repo = lsGet("idn_repo");
+}
+async function loadIdentity() {
+  try { return JSON.parse(await gh(`/repos/${CFG.repo}/contents/identity.json?ref=${CFG.branch}`, { raw: true })); }
+  catch (e) { if (e.auth) throw e; return {}; }
+}
+
+/* ---------- الدخول ---------- */
+function showLogin(msg) { $("#app").hidden = true; $("#login").hidden = false; $("#repo").value = CFG.repo; $("#tok").value = ""; $("#lerr").hidden = !msg; $("#lerr").textContent = msg || ""; }
+async function enter() {
+  await loadCfg();
+  if (!lsGet("idn_tok") || !CFG.repo) return showLogin();
+  try { ID = await loadIdentity(); SAVED = JSON.stringify(ID); $("#login").hidden = true; $("#app").hidden = false; draw(); }
+  catch (e) { showLogin(e.message); }
+}
+$("#lgo").onclick = async () => { lsSet("idn_repo", $("#repo").value.trim()); lsSet("idn_tok", $("#tok").value.trim()); CFG.repo = $("#repo").value.trim(); await enter(); };
+$("#logout").onclick = () => { lsSet("idn_tok", ""); showLogin(); };
+window.addEventListener("beforeunload", e => { if (SAVED !== JSON.stringify(ID)) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- الفورم ---------- */
+function field(f) {
+  const v = ID[f.k], wrap = el("div", { class: "f" }), msg = el("div", { class: "msg" });
+  const set = (val) => { if (val === "" || val === undefined) delete ID[f.k]; else ID[f.k] = val; check(); };
+  const check = () => { const bad = errorsFor(f.k); wrap.querySelectorAll("input[type=text],input[type=number],input[type=url]").forEach(i => i.classList.toggle("bad", !!bad)); msg.textContent = bad || ""; };
+  wrap.append(el("label", { class: "l" }, f.label, f.req ? el("span", { class: "req" }, " *") : ""));
+  if (f.type === "bool") {
+    const on = v === undefined ? (f.k === "open_24h") : !!v;
+    if (v === undefined && f.k === "open_24h") ID[f.k] = true;
+    const b = el("button", { class: "tog" + (on ? " on" : ""), role: "switch", "aria-checked": on, "aria-label": f.label, onclick: () => { ID[f.k] = !(ID[f.k] === undefined ? on : ID[f.k]); draw(); } });
+    wrap.append(el("div", { class: "sw" }, b, el("span", {}, ID[f.k] ? "نعم" : "لا")));
+  } else if (f.type === "multi") {
+    wrap.append(el("div", { class: "checks" }, f.options.map(o => el("label", {}, el("input", { type: "checkbox", checked: (v || []).includes(o), onchange: e => { const a = new Set(ID[f.k] || []); e.target.checked ? a.add(o) : a.delete(o); set([...f.options.filter(x => a.has(x))]); } }), L.PAY_LABEL[o] || o))));
+  } else if (f.type === "int") {
+    wrap.append(el("input", { type: "number", value: v ?? "", min: f.min, max: f.max, placeholder: String(f.ex ?? ""), oninput: e => set(e.target.value === "" ? "" : parseInt(e.target.value, 10)) }));
+  } else if (f.type === "color") {
+    const txt = el("input", { type: "text", dir: "ltr", value: v || "", placeholder: f.ex, oninput: e => { set(e.target.value); pick.value = /^#[0-9a-f]{6}$/i.test(e.target.value) ? e.target.value : pick.value; sw(); } });
+    const pick = el("input", { type: "color", value: v && /^#[0-9a-f]{6}$/i.test(v) ? v : "#0781a0", oninput: e => { txt.value = e.target.value; set(e.target.value); sw(); } });
+    const prev = el("div", { class: "sw-prev" });
+    const sw = () => { prev.replaceChildren(); if (/^#[0-9a-f]{6}$/i.test(ID.primary || "")) { const p = L.palette(ID.primary); ["g900", "g800", "g600", "g500", "g50"].forEach(k => prev.append(el("i", { style: "background:" + p[k], title: k }))); } };
+    sw();
+    wrap.append(el("div", { class: "color" }, pick, txt), prev);
+  } else {
+    wrap.append(el("input", { type: "text", dir: ["url", "slug", "mobile", "phone", "ga", "digits"].includes(f.type) ? "ltr" : "rtl", value: v ?? "", placeholder: f.ex === "" || f.ex === undefined ? "" : String(f.ex), oninput: e => set(e.target.value.trim() === "" ? "" : e.target.value) }));
+  }
+  wrap.append(msg); setTimeout(check, 0);
+  return wrap;
+}
+function errorsFor(k) {
+  const f = L.FIELDS[k]; if (!f) return "";
+  const hay = L.validate(ID).find(e => e.includes(`«${f.label}»`));
+  return hay ? hay.replace(`«${f.label}»`, "").replace(/^[:\s]+/, "").trim() || "مطلوب" : "";
+}
+function draw() {
+  const form = $("#form"); form.replaceChildren();
+  const hide = k => (k === "open_hour" || k === "close_hour") && ID.open_24h !== false;
+  for (const g of L.SCHEMA) {
+    const card = el("div", { class: "card" }, el("h2", {}, g.group));
+    const grid = el("div", { class: "row2" });
+    g.fields.filter(f => !hide(f.k)).forEach(f => (["text", "url"].includes(f.type) && f.k.startsWith("address") || f.type === "multi" ? card : grid).append(field(f)));
+    card.append(grid); form.append(card);
+  }
+}
+
+/* ---------- المعاينة والنشر ---------- */
+async function fetchTemplates() {
+  const files = { "index.html": `${CFG.tpl_dir}/index.tpl.html`, "diapers/index.html": `${CFG.tpl_dir}/sub/diapers.tpl.html`, "milk/index.html": `${CFG.tpl_dir}/sub/milk.tpl.html`, "perfumes/index.html": `${CFG.tpl_dir}/sub/perfumes.tpl.html` };
+  const out = {};
+  for (const [dst, src] of Object.entries(files)) out[dst] = await gh(`/repos/${CFG.repo}/contents/${src}?ref=${CFG.branch}`, { raw: true });
+  return out;
+}
+function buildPages(tpls, cfg) { const o = {}; for (const [k, t] of Object.entries(tpls)) o[k] = L.render(t, cfg); return o; }
+function guard() {
+  const errs = L.validate(ID);
+  const box = $("#errs"); box.hidden = !errs.length; box.textContent = errs.length ? "لازم تصلّح:\n• " + errs.join("\n• ") : "";
+  if (errs.length) box.scrollIntoView({ behavior: "smooth", block: "center" });
+  return !errs.length;
+}
+$("#prev").onclick = async () => {
+  if (!guard()) return;
+  try {
+    const pages = buildPages(await fetchTemplates(), L.expand(ID));
+    const html = pages["index.html"].replace("<head>", `<head><base href="${ID.domain}">`);
+    const w = window.open(URL.createObjectURL(new Blob([html], { type: "text/html" })), "_blank");
+    if (!w) toast("المتصفح منع النافذة — اسمح بالنوافذ المنبثقة");
+  } catch (e) { alert("المعاينة فشلت:\n" + e.message); }
+};
+$("#pub").onclick = async () => {
+  if (!guard()) return;
+  if (!confirm("تنشر الهوية دي على الموقع دلوقتي؟ الموقع هيتحدّث خلال دقيقة أو اتنين.")) return;
+  const steps = $("#stepsList"), card = $("#steps"); card.hidden = false; steps.replaceChildren();
+  const step = t => { const d = el("div", {}, "⏳ " + t); steps.append(d); return ok => { d.textContent = (ok === false ? "❌ " : "✅ ") + t; }; };
+  $("#pub").disabled = true;
+  try {
+    let s = step("تجهيز الصفحات"); const tpls = await fetchTemplates(); const pages = buildPages(tpls, L.expand(ID));
+    pages["identity.json"] = JSON.stringify(ID, null, 1) + "\n"; s();
+    s = step("قراية آخر نسخة من الريبو");
+    const ref = await gh(`/repos/${CFG.repo}/git/ref/heads/${CFG.branch}`); const parent = ref.object.sha;
+    const commit = await gh(`/repos/${CFG.repo}/git/commits/${parent}`); s();
+    s = step("رفع الملفات (" + Object.keys(pages).length + ")");
+    const tree = [];
+    for (const [path, content] of Object.entries(pages)) { const b = await gh(`/repos/${CFG.repo}/git/blobs`, { method: "POST", body: JSON.stringify({ content: b64(content), encoding: "base64" }) }); tree.push({ path, mode: "100644", type: "blob", sha: b.sha }); }
+    s(); s = step("حفظ التعديل");
+    const t = await gh(`/repos/${CFG.repo}/git/trees`, { method: "POST", body: JSON.stringify({ base_tree: commit.tree.sha, tree }) });
+    const c = await gh(`/repos/${CFG.repo}/git/commits`, { method: "POST", body: JSON.stringify({ message: "تحديث هوية الموقع من لوحة التحكم", tree: t.sha, parents: [parent] }) });
+    await gh(`/repos/${CFG.repo}/git/refs/heads/${CFG.branch}`, { method: "PATCH", body: JSON.stringify({ sha: c.sha }) }); s();
+    SAVED = JSON.stringify(ID);
+    steps.append(el("div", { class: "good" }, "اتنشر ✅ — الموقع هيتحدّث خلال دقيقة أو اتنين: " + ID.domain));
+  } catch (e) { steps.append(el("div", { class: "err" }, "النشر فشل (ومفيش حاجة اتغيّرت على الموقع):\n" + e.message)); }
+  $("#pub").disabled = false;
+};
+
+enter();
+</script>
+</body>
+</html>

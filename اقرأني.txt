@@ -1,0 +1,21 @@
+تسليم موقع صيدلية النموذج
+==============================
+
+الموقع جاهز في الفولدر ده. اللي محتاج تعمله (مرة واحدة، حوالي 15 دقيقة):
+
+1) افتح حساب GitHub (مجاني) وأنشئ ريبو جديد اسمه مثلاً demo-site (Public).
+2) ارفع كل محتويات الفولدر ده على الريبو (Add file ← Upload files، أو git push).
+3) في الريبو: Settings ← Pages ← Source: Deploy from a branch ← Branch: main ← Save.
+   بعد دقيقة موقعك يفتح على: https://karimyahia25.github.io/pharmacy-demo/
+4) علشان تعدّل بنفسك من غير حد: Settings (حسابك) ← Developer settings ← Fine-grained tokens ← Generate new token:
+   - Repository access: Only select repositories ← الريبو بتاعك بس.
+   - Permissions ← Repository permissions ← Contents: Read and write.
+   انسخ المفتاح (بيظهر مرة واحدة).
+5) افتح  <رابط الموقع>/identity.html  ← اكتب اسم الريبو (Karimyahia25/pharmacy-demo) والصق المفتاح ← دخول.
+   عدّل أي حاجة (الاسم، التليفونات، العنوان، المواعيد، طرق الدفع، اللون…) ← «معاينة» ← «نشر على الموقع».
+   التعديل بيظهر على الموقع خلال دقيقة أو اتنين.
+
+ملاحظات:
+- عروض الموقع من جدول Google Sheet بتاعك (لينكه في «لينك شيت العروض»).
+- صور الواجهة واللوجو: استبدل الملفات في فولدر img/ (storefront-1400.jpg و storefront-800.jpg و og.jpg) بصور صيدليتك.
+- المفتاح بتاعك سري: متبعتوش لحد، ولو ضاع امسحه من GitHub واعمل واحد جديد.
