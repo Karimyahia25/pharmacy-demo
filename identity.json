@@ -10,23 +10,25 @@
  "phone2": "0200000001",
  "area_ar": "حي النموذج",
  "area_en": "Demo District",
- "city_ar": "القاهرة",
  "address_ar": "شارع النموذج، **عمارة 1**، حي النموذج",
  "address_en": "Demo Street, **Building 1**, Demo District",
  "maps_url": "https://www.google.com/maps",
- "eta_minutes": 45,
  "areas_ar": "حي النموذج والمناطق القريبة",
  "areas_en": "Demo District and nearby areas",
  "open_24h": false,
  "open_hour": 9,
- "close_hour": 2,
  "payments": [
   "cash",
   "visa",
-  "mastercard"
+  "mastercard",
+  "vodafone",
+  "instapay"
  ],
  "primary": "#23804f",
  "domain": "https://karimyahia25.github.io/pharmacy-demo/",
  "sheet_csv": "demo-offers.csv",
- "indexable": false
+ "indexable": false,
+ "close_hour": 8,
+ "eta_minutes": 45,
+ "city_ar": "الاسكندريه"
 }
